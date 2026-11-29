@@ -105,6 +105,8 @@ https://marceloborges.dev/posts/4/
 ---
 ## Nvim
 
+[[Neovim Shortcuts|My Neovim shortcut reference]]
+
 Git's
 https://github.com/CodeAmbient/video-guides/tree/main/01-turning-vscode-into-neovim
 https://github.com/MeanderingProgrammer/render-markdown.nvim
