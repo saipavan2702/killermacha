@@ -71,7 +71,6 @@ views:
     sort:
       - property: file.name
         direction: ASC
-    limit: 300
     image: poster
     imageProperty: poster
     imageFit: contain
