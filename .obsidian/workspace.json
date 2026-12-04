@@ -4,21 +4,17 @@
     "type": "split",
     "children": [
       {
-        "id": "bbbbdf840653ce12",
+        "id": "a8797e4f97cf2754",
         "type": "tabs",
         "children": [
           {
-            "id": "a57fa3e3ad62f7f7",
+            "id": "6996333a7e68478f",
             "type": "leaf",
             "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Upskill/SysDes/LLD/Clean Code Patterns.md",
-                "mode": "source",
-                "source": false
-              },
+              "type": "empty",
+              "state": {},
               "icon": "lucide-file",
-              "title": "Clean Code Patterns"
+              "title": "New tab"
             }
           }
         ]
@@ -41,7 +37,7 @@
               "type": "file-explorer",
               "state": {
                 "sortOrder": "alphabetical",
-                "autoReveal": true,
+                "autoReveal": false,
                 "showSearch": false,
                 "searchQuery": ""
               },
@@ -224,13 +220,17 @@
       "javfetch:Open JAVFetch": false
     }
   },
-  "active": "3c9abc6e4908ddc9",
+  "active": "6996333a7e68478f",
   "lastOpenFiles": [
+    "Macha/AStars/AStars.base",
+    "Macha/AStars/Items/Koda Monroe.md",
+    "Macha/AStars/Items/Sami Hayes.md",
     "Upskill/SysDes/LLD/Clean Code Patterns.md",
+    "Macha/AStars/Items/Michelle Martinez.md",
+    "Macha/Shelf.md",
     "Macha/JAV/Catalog.base",
     "Macha/motionArts/Celluloid.base",
     "Macha/motionArts/Items/Life Is Beautiful - Movie.md",
-    "Macha/AStars/AStars.base",
     "Orcl/Weekly Report.md",
     "Macha/motionArts/Items/86 EIGHTY-SIX - Anime.md",
     "Macha/motionArts/Items/Violet Evergarden - Anime.md",
@@ -251,10 +251,6 @@
     "Macha/Actresses/Actresses.base",
     "Macha/AStars/Items/Zoey Sinn.md",
     "Macha/AStars/Items/Yasmina Khan.md",
-    "Macha/AStars/Items/Violet Myers.md",
-    "Macha/AStars/Items/Victoria June.md",
-    "Macha/AStars/Items/Valentina Nappi.md",
-    "Macha/AStars/Items/Taylee Woods.md",
     "Macha/AStars/Templates",
     "Macha/AStars/Items",
     "Macha/AStars",
