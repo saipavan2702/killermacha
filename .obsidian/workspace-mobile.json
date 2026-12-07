@@ -187,8 +187,10 @@
   },
   "active": "140149819ba54c43",
   "lastOpenFiles": [
-    "Macha/JAV/Catalog.base",
+    "Macha/AStars/AStars.base",
+    "Macha/AStars/Items/Layla London.md",
     "Macha/motionArts/Celluloid.base",
+    "Macha/JAV/Catalog.base",
     "QoL/Refs/MacOS Terminal.md",
     "Macha/Shelf.md",
     "Macha/motionArts/Items/Wolf - Movie.md",
@@ -213,7 +215,6 @@
     "mmacha/motionArts/Items/Eyes Wide Shut.md",
     "mmacha/motionArts/Items/MEGALOBOX - Anime.md",
     "mmacha/motionArts/Items/Red Beard.md",
-    "mmacha/motionArts/Items/Mulholland Drive.md",
-    "mmacha/motionArts/Items/Up - Anime Movie.md"
+    "mmacha/motionArts/Items/Mulholland Drive.md"
   ]
 }
