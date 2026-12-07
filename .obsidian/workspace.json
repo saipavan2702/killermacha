@@ -4,17 +4,20 @@
     "type": "split",
     "children": [
       {
-        "id": "7d23e6945648eeec",
+        "id": "e3140523027587ec",
         "type": "tabs",
         "children": [
           {
-            "id": "d052240c4e6fa023",
+            "id": "4b1c28e5b83574d3",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
-              "icon": "lucide-file",
-              "title": "New tab"
+              "type": "bases",
+              "state": {
+                "file": "Macha/motionArts/Celluloid.base",
+                "viewName": "Movies"
+              },
+              "icon": "lucide-layout-grid",
+              "title": "Celluloid"
             }
           }
         ]
@@ -220,10 +223,11 @@
       "javfetch:Open JAVFetch": false
     }
   },
-  "active": "d052240c4e6fa023",
+  "active": "4b1c28e5b83574d3",
   "lastOpenFiles": [
-    "Macha/AStars/AStars.base",
+    "Macha/motionArts/Items/Legally Blonde - Movie.md",
     "Macha/motionArts/Celluloid.base",
+    "Macha/AStars/AStars.base",
     "Macha/motionArts/Items/Five Feet Apart - Movie.md",
     "Macha/motionArts/Items/American History X - Movie.md",
     "Macha/motionArts/Items/A Clockwork Orange - Movie.md",
@@ -250,7 +254,6 @@
     "Macha/AStars/Items/Michelle Martinez.md",
     "Macha/Shelf.md",
     "Macha/motionArts/Items/Life Is Beautiful - Movie.md",
-    "Macha/motionArts/Items/86 EIGHTY-SIX - Anime.md",
     "Macha/Actresses/Actresses.base",
     "Macha/AStars/Templates",
     "Macha/AStars/Items",
