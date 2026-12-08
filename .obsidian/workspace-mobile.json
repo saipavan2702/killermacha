@@ -11,13 +11,14 @@
             "id": "140149819ba54c43",
             "type": "leaf",
             "state": {
-              "type": "bases",
+              "type": "markdown",
               "state": {
-                "file": "Macha/motionArts/Celluloid.base",
-                "viewName": "Movies"
+                "file": "Lingo/Inglis/Vocabulary.md",
+                "mode": "source",
+                "source": false
               },
-              "icon": "lucide-layout-grid",
-              "title": "Celluloid"
+              "icon": "lucide-file",
+              "title": "Vocabulary"
             }
           }
         ]
@@ -188,8 +189,9 @@
   "active": "140149819ba54c43",
   "lastOpenFiles": [
     "Macha/AStars/AStars.base",
-    "Macha/AStars/Items/Layla London.md",
+    "Lingo/Inglis/Vocabulary.md",
     "Macha/motionArts/Celluloid.base",
+    "Macha/AStars/Items/Layla London.md",
     "Macha/JAV/Catalog.base",
     "QoL/Refs/MacOS Terminal.md",
     "Macha/Shelf.md",
@@ -214,7 +216,6 @@
     "mmacha/motionArts/Items/Inglourious Basterds.md",
     "mmacha/motionArts/Items/Eyes Wide Shut.md",
     "mmacha/motionArts/Items/MEGALOBOX - Anime.md",
-    "mmacha/motionArts/Items/Red Beard.md",
-    "mmacha/motionArts/Items/Mulholland Drive.md"
+    "mmacha/motionArts/Items/Red Beard.md"
   ]
 }
