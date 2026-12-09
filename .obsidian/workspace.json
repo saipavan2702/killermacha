@@ -4,20 +4,17 @@
     "type": "split",
     "children": [
       {
-        "id": "e3140523027587ec",
+        "id": "b725666d94353271",
         "type": "tabs",
         "children": [
           {
-            "id": "4b1c28e5b83574d3",
+            "id": "b76a214d994bd27b",
             "type": "leaf",
             "state": {
-              "type": "bases",
-              "state": {
-                "file": "Macha/motionArts/Celluloid.base",
-                "viewName": "Movies"
-              },
-              "icon": "lucide-layout-grid",
-              "title": "Celluloid"
+              "type": "empty",
+              "state": {},
+              "icon": "lucide-file",
+              "title": "New tab"
             }
           }
         ]
@@ -223,11 +220,14 @@
       "javfetch:Open JAVFetch": false
     }
   },
-  "active": "4b1c28e5b83574d3",
+  "active": "b76a214d994bd27b",
   "lastOpenFiles": [
-    "Macha/motionArts/Items/Legally Blonde - Movie.md",
-    "Macha/motionArts/Celluloid.base",
     "Macha/AStars/AStars.base",
+    "Macha/AStars/Items/Alecia Fox.md",
+    "Macha/motionArts/Items/Sword of the Stranger - Anime Movie.md",
+    "Macha/motionArts/Celluloid.base",
+    "Lingo/Inglis/Vocabulary.md",
+    "Macha/motionArts/Items/Legally Blonde - Movie.md",
     "Macha/motionArts/Items/Five Feet Apart - Movie.md",
     "Macha/motionArts/Items/American History X - Movie.md",
     "Macha/motionArts/Items/A Clockwork Orange - Movie.md",
@@ -251,9 +251,6 @@
     "Macha/AStars/Items/Koda Monroe.md",
     "Macha/AStars/Items/Sami Hayes.md",
     "Upskill/SysDes/LLD/Clean Code Patterns.md",
-    "Macha/AStars/Items/Michelle Martinez.md",
-    "Macha/Shelf.md",
-    "Macha/motionArts/Items/Life Is Beautiful - Movie.md",
     "Macha/Actresses/Actresses.base",
     "Macha/AStars/Templates",
     "Macha/AStars/Items",
