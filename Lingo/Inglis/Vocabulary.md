@@ -16,3 +16,5 @@ Solipsism
 Resplendent
 Adorneth
 Barnet - 
+Nevrine
+Corroborative
