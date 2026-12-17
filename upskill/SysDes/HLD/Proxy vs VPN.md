@@ -1,10 +1,10 @@
 Tags: #sysdes
-Related: [[Proxy Servers]], [[Reverse Proxy vs Load Balancer vs API Gateway]]
+Map: [[Proxy Servers]], [[Reverse Proxy vs Load Balancer vs API Gateway]], [[Upskill/SysDes/HLD/Networking Fundamentals|Networking Fundamentals]]
 
 # Proxy vs VPN
 
 > [!summary]
-> A **forward proxy** chooses where a particular app or request goes out to the internet. A **VPN** creates an encrypted path from your device to a VPN server for the traffic your system routes through it.
+> A **forward proxy** relays requests that an app sends to it. The website usually sees the proxy’s public IP. A **VPN** creates an encrypted path from your device to a VPN server for the traffic your system routes through it.
 
 ## Which IP does the website see?
 
@@ -39,16 +39,29 @@ curl -x 'http://proxy.example:8080' https://api.ipify.org
 ```
 
 1. The first command prints the public IP of your regular connection.
-2. The second command uses the proxy's IP. Open `https://api.ipify.org` in a browser with no proxy configured and it should still show the regular IP. Swap in a US proxy to repeat the video's Germany-to-US example.
+2. The second command prints the proxy’s public IP. Open `https://api.ipify.org` in a browser with no proxy configured and it should still show the regular IP. Swap in a US proxy to repeat the video's Germany-to-US example.
 3. Connect a full-tunnel VPN and run the **first** command again. It should now show the VPN exit IP. `--noproxy` skips app-level proxies. Your operating system still routes the connection through the VPN.
 
-`-x` is short for `--proxy`. If your proxy requires credentials, add `--proxy-user 'YOUR_USERNAME'` and curl will prompt for the password. If your environment sets `NO_PROXY` for the IP-check site, add `--noproxy ''` to the proxy command. [Everything curl — HTTP proxies](https://everything.curl.dev/usingcurl/proxies/http.html)
+`-x` is short for `--proxy`. If your proxy requires credentials, add `--proxy-user 'YOUR_USERNAME'` and curl will prompt for the password. If your environment sets `NO_PROXY` for the IP-check site, add `--noproxy ''` to the proxy command.
 
 ## What each service can see
 
 - **HTTP proxy with an HTTPS website.** The app asks the proxy to open a connection to the website using `CONNECT`. The proxy sees the requested host and port. With ordinary end-to-end TLS, it relays encrypted traffic and cannot read the page, password, or cookies. Plain HTTP can be readable to the proxy. An HTTPS proxy can separately encrypt the connection from the app to the proxy.
 - **VPN.** The Wi-Fi network can see that you are connected to a VPN server. The VPN operator can see where your tunneled traffic goes. Websites can still recognize your login, cookies, or browser fingerprint when your IP changes.
-- **Ping.** A regular `ping` uses ICMP, so an HTTP proxy cannot carry it. A VPN can carry it if the route and network rules allow it.
+
+## Why ping skips an HTTP proxy
+
+`ping` sends a small network message called an **ICMP echo request** and checks for a reply. Your operating system sends it using its routing table. An HTTP proxy handles connections that apps explicitly send through it, so setting a browser proxy has no effect on `ping`.
+
+```bash
+# Check whether the host answers ICMP over your system's route.
+ping -c 3 example.com
+
+# Check whether you can get an HTTPS response through your proxy.
+curl -I -x 'http://proxy.example:8080' https://example.com
+```
+
+A site can answer the second command while ignoring ping. With a VPN, the ping can travel inside the tunnel if the system routes it there and the network permits ICMP.
 
 ## When to use which
 
@@ -61,4 +74,9 @@ curl -x 'http://proxy.example:8080' https://api.ipify.org
 
 A **forward proxy** works for the client. A **reverse proxy** works for the service. For example, the browser calls `api.example.com`, NGINX receives the request, and an internal app handles it. A VPN and forward proxy can also be used together. If the proxy connection travels through the VPN, the website normally sees the **proxy** exit IP.
 
-The video uses Webshare for the regional proxy demo. It also shows proxy rotation, which changes the exit for successive requests, and a Claude connector that answers questions about bandwidth usage and proxy locations. The IP check itself just needs curl and access to a proxy. [Source video](https://www.youtube.com/watch?v=CtTRJz-CiX0)
+The video uses Webshare for the regional proxy demo. It also shows proxy rotation, which lets successive requests use different exits, and a Claude connector that answers questions about bandwidth usage and proxy locations. The IP check itself just needs curl and access to a proxy.
+
+## References
+
+- [Proxy vs VPN video](https://www.youtube.com/watch?v=CtTRJz-CiX0)
+- [Everything curl — HTTP proxies](https://everything.curl.dev/usingcurl/proxies/http.html)

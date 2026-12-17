@@ -63,3 +63,4 @@ Broad learning resources and project ideas. Keep references for a specific conce
 - [Trevor O](https://trevoro.net/)
 - [Orcdev](https://www.orcdev.com/)
 - [kuda.ai](https://kuda.ai/) - Programming and music theory.
+- https://y9san9.me/

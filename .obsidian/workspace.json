@@ -4,11 +4,11 @@
     "type": "split",
     "children": [
       {
-        "id": "b725666d94353271",
+        "id": "fbf64265e81a28c0",
         "type": "tabs",
         "children": [
           {
-            "id": "b76a214d994bd27b",
+            "id": "de78a6e518eff999",
             "type": "leaf",
             "state": {
               "type": "empty",
@@ -220,8 +220,11 @@
       "javfetch:Open JAVFetch": false
     }
   },
-  "active": "b76a214d994bd27b",
+  "active": "de78a6e518eff999",
   "lastOpenFiles": [
+    "Orcl/Weekly Report.md",
+    "weeklyreport.md",
+    "QoL/Refs/Dev Resources.md",
     "Macha/AStars/AStars.base",
     "Macha/AStars/Items/Alecia Fox.md",
     "Macha/motionArts/Items/Sword of the Stranger - Anime Movie.md",
@@ -245,12 +248,10 @@
     "Macha/JAV/Browse.md",
     "Macha/JAV/Items/MEYD-245.md",
     "Macha/JAV/Items/MEYD-575.md",
-    "Orcl/Weekly Report.md",
     "new-book-template-clipper.json",
     "Macha/motionArts/Items/God's Pocket - Movie.md",
     "Macha/AStars/Items/Koda Monroe.md",
     "Macha/AStars/Items/Sami Hayes.md",
-    "Upskill/SysDes/LLD/Clean Code Patterns.md",
     "Macha/Actresses/Actresses.base",
     "Macha/AStars/Templates",
     "Macha/AStars/Items",

@@ -1,5 +1,5 @@
 Tags: #sysdes
-Map: [[Upskill/SysDes/HLD/Load Balancing|Load Balancing]], [[Upskill/SysDes/HLD/Blob Storage and CDN|Blob Storage and CDN]]
+Map: [[Upskill/SysDes/HLD/Load Balancing|Load Balancing]], [[Upskill/SysDes/HLD/Blob Storage and CDN|Blob Storage and CDN]], [[Upskill/SysDes/HLD/Networking Fundamentals|Networking Fundamentals]]
 
 > [!summary]
 > Forward proxies represent clients; reverse proxies represent servers and centralize routing, security, and traffic control.
