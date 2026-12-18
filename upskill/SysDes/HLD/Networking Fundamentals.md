@@ -6,16 +6,47 @@ Map: [[Upskill/SysDes/HLD/Proxy vs VPN|Proxy vs VPN]], [[Upskill/SysDes/HLD/Prox
 > [!summary]
 > A **signal** carries bits across a link. A **MAC address** delivers a frame on the local network. An **IP address** lets routers move a packet between networks. A **transport port** helps the receiving device deliver data to the right service or connection.
 
-## The four layers
+## Where does my request go?
 
-The first four OSI layers explain how data moves from your device to another device. Protocols such as HTTP and DNS operate at the application layer above them.
+Imagine a photo app. Your browser asks for a photo and a server sends it back. **Client** and **server** are jobs. Both programs can run on one laptop. A **host** is a device or system on the network.
 
-| Layer | What it does | What travels |
+```mermaid
+flowchart TD
+    A["Browser on your laptop"] --> B{"Where is the photo app?"}
+    B -->|Here| C["Loopback · 127.0.0.1"]
+    B -->|Same subnet| D["Wi-Fi or switch"]
+    D --> E["Home server · 192.168.1.30"]
+    B -->|Another network| F["Gateway · 192.168.1.1"]
+    F --> G["Routers"] --> H["Remote server · 203.0.113.80"]
+```
+
+Assume your laptop is `192.168.1.20/24`, with a typical home routing table. The addresses below are examples.
+
+| Where the app runs | What you open | What happens |
 | --- | --- | --- |
-| 1 · Physical | Sends bits as electrical, light, or radio signals | Bits |
-| 2 · Data link | Delivers traffic within the local network using MAC addresses | Frame |
-| 3 · Network | Routes traffic across networks using IP addresses | IP packet |
-| 4 · Transport | Uses ports to deliver data to the right endpoint | TCP segment or UDP datagram |
+| Your laptop | `http://127.0.0.1:8080/photos` | The operating system delivers it internally. Wi-Fi can be off. IPv6 loopback is `::1`. |
+| Another device at home | `https://photos.home.example/photos` resolving to `192.168.1.30` | Your laptop sends to the peer over the local link. A switch or access point can forward it locally. |
+| Another subnet or the internet | `https://photos.example/photos` resolving to `203.0.113.80` | Your laptop sends the first frame toward its gateway. Routers carry the packet onward. |
+
+**Why does localhost work on my laptop but fail on my phone?** On the phone, `localhost` means the phone itself. To reach your laptop, the phone needs the laptop’s reachable LAN address, a server listening on that interface, and permission through the firewall. Guest Wi-Fi can isolate devices even when both show the same Wi-Fi name.
+
+The operating system checks its routes for the destination IP. A company VPN may supply a route to a private subnet. A different server can be next to you on the same subnet, and reaching a different subnet can involve just one office router.
+
+## The seven OSI layers
+
+A **protocol** is a set of rules both sides understand. Read down the table as you send a request and back up as the other device receives it.
+
+| Layer | Question it answers | Example |
+| --- | --- | --- |
+| 7 · Application | What do I want? | DNS finds an address. HTTP asks for `/photos`. SSH opens a remote shell. |
+| 6 · Presentation | How should the data be represented? | UTF-8 encodes text. JPEG encodes a photo. Encryption is often discussed here. |
+| 5 · Session | How do we keep a conversation going? | Software manages a conversation and may resume it after reconnecting. |
+| 4 · Transport | Which program should receive the data? | TCP delivers an ordered stream. UDP delivers individual datagrams. Both use ports. |
+| 3 · Network | Which host and which route? | IPv4 or IPv6 carries packets. ICMP reports network events. |
+| 2 · Data link | Who receives this frame on this link? | Ethernet and Wi-Fi use MAC addresses for local delivery. |
+| 1 · Physical | How do bits travel? | Radio, light or electrical signals. |
+
+Real internet software usually combines layers 5–7 in the application stack. TLS supplies encryption and session features across that boundary. The model helps describe jobs. A packet rarely has seven separate headers.
 
 The sender adds information as data moves down the stack. The receiver reads and removes it in reverse order. This wrapping is called **encapsulation**.
 
@@ -117,10 +148,50 @@ An IP address gets traffic to the destination. The **transport protocol and port
 
 Applications can add their own reliability over UDP. HTTP/3 uses QUIC to do this.
 
+## TCP, UDP and ICMP in one picture
+
+```text
+Web page over HTTP/2     IP → TCP → TLS → HTTP/2
+Web page over HTTP/3     IP → UDP → QUIC (includes TLS) → HTTP/3
+Typical DNS lookup       IP → UDP → DNS
+Ordinary ping            IP → ICMP Echo Request
+```
+
+Read each row from the outer packet inward. IP tells the receiver what comes next. TCP and UDP use port numbers. **ICMP** (Internet Control Message Protocol) uses message types and codes. It runs directly over IP and has no TCP or UDP port.
+
+| Situation | What happens |
+| --- | --- |
+| A piece of a TCP download goes missing | TCP retransmits missing bytes. Later bytes wait until the gap is filled before the app reads them in order. |
+| A UDP voice packet goes missing | The app may fill the gap or skip the sound. UDP itself does no retry. QUIC adds reliability for its own streams over UDP. |
+| A router cannot deliver a packet | It may return an ICMP Destination Unreachable message. |
+| A packet runs out of hops | A router typically sends ICMP Time Exceeded. This helps traceroute discover the path. |
+| An IPv6 packet is too large for the next link | ICMPv6 Packet Too Big tells the sender to use smaller packets. Blocking every ICMP message can break working connections. |
+
+### What does ping actually measure?
+
+```text
+Laptop  ── ICMP Echo Request ──▶  Host
+Laptop  ◀── ICMP Echo Reply ───  Host
+           18 ms round trip
+```
+
+An example result of `3 sent, 2 received` means one reply was missing during that test. A firewall can ignore ping while the photo app still works. A host can also answer ping while its photo app is stopped. Test the service with an HTTPS request.
+
 ## ACLs and firewalls
 
 - An **access control list (ACL)** filters traffic with ordered permit and deny rules. A router can use one to block the guest VLAN from reaching the staff subnet. In a typical router ACL, the first matching rule decides the outcome.
 - A **stateful firewall** tracks connections and can allow replies to permitted outbound traffic. Firewalls can sit at the network edge or between internal networks. Some also perform NAT, routing, or intrusion prevention.
+
+## How do I keep the connection secure?
+
+| Scope | What to do | Why |
+| --- | --- | --- |
+| Just this laptop | Bind the development server to `127.0.0.1` or `::1`. Restrict local access to sensitive data. | Other devices cannot connect through loopback. Other local processes may still connect. |
+| Home or office LAN | Use WPA2 or WPA3 on Wi-Fi, restrict incoming ports to intended clients, and use HTTPS with a trusted certificate for the service name. | Wi-Fi protects a wireless link. HTTPS protects data up to the TLS endpoint. |
+| Private service from another network | Use an authorized VPN or SSH tunnel, authenticate users and restrict routes and permissions. | The tunnel protects traffic to its endpoint. The app still decides who can read each photo. |
+| Public website | Expose HTTPS, validate certificates, keep backend ports private and protect the proxy-to-backend connection with TLS across untrusted links. | Each connection has its own trust boundary. |
+
+**Authentication** checks who signed in. **Authorization** checks whether that account may see photo 42. **Encryption** keeps someone watching the connection from reading the photo. A valid HTTPS connection alone cannot decide who owns it.
 
 ## Follow one web request
 
@@ -131,7 +202,40 @@ Applications can add their own reliability over UDP. HTTP/3 uses QUIC to do this
 5. The gateway looks up the server IP and forwards the packet. On a typical home IPv4 connection, it also uses PAT so the reply comes back through the same translation.
 6. The server responds on the same TCP connection. The home router reverses its PAT mapping so replies reach the laptop. Once TCP connects, the browser and server establish TLS, then exchange the encrypted HTTP request and response.
 
+### What happens before the photo arrives?
+
+```mermaid
+sequenceDiagram
+    participant B as Browser
+    participant D as DNS resolver
+    participant S as Photo server
+    B->>D: Address for photos.example?
+    D-->>B: 203.0.113.80
+    B->>S: TCP SYN
+    S-->>B: SYN + ACK
+    B->>S: ACK
+    B->>S: TLS ClientHello
+    S-->>B: TLS handshake and certificate
+    B->>S: Verify identity and finish handshake
+    B->>S: Encrypted GET /photos/42
+    S-->>B: Encrypted 200 OK and photo
+```
+
+This simplified first visit uses a fresh TCP connection. **SYN** starts the connection and **ACK** acknowledges what arrived. TLS checks the server certificate against the requested hostname and a trusted issuer, then both sides use shared traffic keys. With a cached DNS answer or an existing connection, the browser can skip some steps.
+
 ## Try it from your terminal
+
+To try loopback on your Mac, start a small server in an empty temporary directory. In a second terminal, run the curl command below. Stop the server with Ctrl+C.
+
+```bash
+python3 -m http.server 8080 --bind 127.0.0.1 --directory "$(mktemp -d)"
+```
+
+```bash
+curl --noproxy '*' -I http://127.0.0.1:8080/
+```
+
+A `200 OK` response shows that a local program answered on port 8080. Stop the server and repeat the request. If the port is now unused, you should see a connection failure. This exercise needs Python 3 and a free port.
 
 Each command checks a different part of the path.
 
@@ -152,3 +256,9 @@ A website can answer HTTPS while ignoring ICMP. For example, a firewall may drop
 ## References
 
 - [Networking fundamentals video](https://www.youtube.com/watch?v=ejzVUectnc4)
+- [Networking for developers · Medium](https://medium.com/fissionlabs/networking-fundamentals-for-software-engineers-what-you-cant-ignore-b3213b94fee0)
+- [How a packet crosses a router · Practical Networking](https://www.practicalnetworking.net/series/packet-traveling/host-to-host-through-a-router/)
+- [ICMP · Cloudflare](https://www.cloudflare.com/en-ca/learning/ddos/glossary/internet-control-message-protocol-icmp/)
+- [HTTP · MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview)
+- [TCP · RFC 9293](https://www.rfc-editor.org/info/rfc9293/)
+- [TLS · OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html)

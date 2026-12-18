@@ -6,6 +6,24 @@ Map: [[Proxy Servers]], [[Reverse Proxy vs Load Balancer vs API Gateway]], [[Ups
 > [!summary]
 > A **forward proxy** relays requests that an app sends to it. The website usually sees the proxy’s public IP. A **VPN** creates an encrypted path from your device to a VPN server for the traffic your system routes through it.
 
+## One laptop, two apps
+
+Imagine you open a photo in your browser while a terminal command checks the same website. Only the browser has a German proxy configured.
+
+```mermaid
+flowchart LR
+    B[Browser] --> P[German proxy] --> S[Photo website]
+    C[Terminal curl] --> R[Usual internet route] --> S
+```
+
+Now turn off the browser proxy and connect a full-tunnel VPN. Both apps use the system route through the VPN. Background updates and DNS lookups can follow it too, depending on the VPN configuration.
+
+```text
+Browser ─┐
+         ├─ encrypted VPN tunnel ─▶ VPN server ─▶ Website
+Terminal ┘
+```
+
 ## Which IP does the website see?
 
 Your laptop might have a **private IP** like `192.168.1.20` on home Wi-Fi. A public website normally sees the **public exit IP** of your connection. Several devices at home can share the same public IP.
@@ -49,6 +67,16 @@ curl -x 'http://proxy.example:8080' https://api.ipify.org
 - **HTTP proxy with an HTTPS website.** The app asks the proxy to open a connection to the website using `CONNECT`. The proxy sees the requested host and port. With ordinary end-to-end TLS, it relays encrypted traffic and cannot read the page, password, or cookies. Plain HTTP can be readable to the proxy. An HTTPS proxy can separately encrypt the connection from the app to the proxy.
 - **VPN.** The Wi-Fi network can see that you are connected to a VPN server. The VPN operator can see where your tunneled traffic goes. Websites can still recognize your login, cookies, or browser fingerprint when your IP changes.
 
+## Which protocols can go through a proxy?
+
+| Tool | What the client asks it to do | Ordinary ping |
+| --- | --- | --- |
+| Standard HTTP forward proxy | Forward an HTTP request or open a TCP tunnel with `CONNECT` | Uses the system route |
+| SOCKS5 proxy | Open a TCP connection or relay UDP if both sides support it | Uses the system route |
+| IP VPN | Carry IP packets selected by the routing rules | Can carry ICMP when allowed |
+
+For example, `CONNECT photos.example:443` asks the proxy to open a TCP connection to the photo service. The browser then negotiates TLS through it. The `443` belongs to the website. In `http://proxy.example:8080`, the `8080` belongs to the proxy.
+
 ## Why ping skips an HTTP proxy
 
 `ping` sends a small network message called an **ICMP echo request** and checks for a reply. Your operating system sends it using its routing table. An HTTP proxy handles connections that apps explicitly send through it, so setting a browser proxy has no effect on `ping`.
@@ -62,6 +90,10 @@ curl -I -x 'http://proxy.example:8080' https://example.com
 ```
 
 A site can answer the second command while ignoring ping. With a VPN, the ping can travel inside the tunnel if the system routes it there and the network permits ICMP.
+
+The `-c 3` option sends three probes. In curl, `-I` requests headers with HTTP HEAD. A final `200 OK` means the site answered successfully. A `407` means the proxy wants authentication. A proxy’s initial `200 Connection established` only confirms that the tunnel opened. Look for the website’s response after that.
+
+See [[Networking Fundamentals#TCP, UDP and ICMP in one picture|how IP carries these messages]].
 
 ## When to use which
 
@@ -80,3 +112,4 @@ The video uses Webshare for the regional proxy demo. It also shows proxy rotatio
 
 - [Proxy vs VPN video](https://www.youtube.com/watch?v=CtTRJz-CiX0)
 - [Everything curl — HTTP proxies](https://everything.curl.dev/usingcurl/proxies/http.html)
+- [SOCKS5 · RFC 1928](https://www.rfc-editor.org/info/rfc1928/)
