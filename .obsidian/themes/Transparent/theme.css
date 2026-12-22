@@ -285,9 +285,9 @@ settings:
         type: class-toggle
         default: false
     -
-        id: disable-splash-screen
-        title: "Disable Startup Animation (Splash Screen)"
-        description: "Turn off the fade-in and scale-up reveal of the vault workspace on startup."
+        id: enable-splash-screen
+        title: "Enable Startup Animation (Splash Screen)"
+        description: "Turn on the fade-in and scale-up reveal of the vault workspace on startup."
         type: class-toggle
         default: false
     -
@@ -1005,10 +1005,6 @@ body:not(.is-popout-window):not(.is-phone) .modal.mod-settings {
 }
 
 
-.is-tablet .workspace-drawer-tab-options-list {
-  background-color: #000000;
-}
-
 /* remember that phone and mobile are two different things, just so you don't get confused when editing after a break 
 is-phone
 is-tablet
@@ -1505,28 +1501,33 @@ body.hide-canvas-dots svg.canvas-background {
   z-index: 15;
 }
 
-.mobile-toolbar-options-list {
-  background-color: var(--tr);
-  -webkit-backdrop-filter: brightness(var(--brightness)) blur(var(--ui-blur));
-  backdrop-filter: brightness(var(--brightness)) blur(var(--ui-blur));
+/* Mobile toolbar: single unified glass blur + UI brightness, stripping nested/raised backgrounds and filters */
+body .mobile-toolbar,
+body .mobile-toolbar.mod-raised,
+body .mobile-toolbar .mod-raised,
+body .mobile-toolbar .mobile-toolbar-options-list {
+  background: var(--tr);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
   border-color: var(--tr);
 }
 
-/* github issue #4 fix */
-
-.mobile-toolbar {
-  background-color: var(--tr);
+body.is-mobile.is-floating-nav.is-ios .mobile-toolbar.mod-raised::after,
+body.is-mobile.is-floating-nav.is-ios .mobile-toolbar .mod-raised::after,
+body .mobile-toolbar.mod-raised::after,
+body .mobile-toolbar .mod-raised::after {
+  display: none;
 }
 
-/* mod-raised is applied by Obsidian during tab-switching transitions.
-   backdrop-filter: blur() on this element forces a full GPU repaint on
-   every card switch, adding ~1 s of visible lag on mobile.
-   Removed blur here — transparent background is enough since the
-   blurred wallpaper already shows through the workspace. */
-.is-mobile .mod-raised {
-  /* backdrop-filter intentionally omitted — see comment above */
-  contain: layout style;
-  transform: translateZ(0);
+body .mobile-toolbar .mobile-toolbar-options-list-container,
+body .mobile-toolbar .mobile-toolbar-floating-options {
+  background: var(--tr);
+  -webkit-backdrop-filter: brightness(var(--brightness)) blur(var(--ui-blur));
+  backdrop-filter: brightness(var(--brightness)) blur(var(--ui-blur));
+  border-color: var(--tr);
+  box-shadow: none;
+  opacity: 1;
 }
 
 .is-phone .workspace-split {
@@ -1540,8 +1541,11 @@ body.hide-canvas-dots svg.canvas-background {
 }
 
 /* right sidebar menu for those extensions */
-.is-phone .workspace-drawer-tab-options-list {
+.is-mobile .workspace-drawer-tab-options-list {
   background-color: #000000;
+  border-radius: 26px;
+  transform: translateZ(0);
+  will-change: transform, opacity;
 }
 
 .is-phone .menu-group .menu-item:not(.is-label):after {
@@ -1632,9 +1636,10 @@ body.show-scrollbars ::-webkit-scrollbar-thumb {
 
 
 .is-mobile.is-floating-nav .mod-raised {
-  -webkit-backdrop-filter: brightness(var(--brightness)) blur(12px);
-  backdrop-filter: brightness(var(--brightness)) blur(12px);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
+
 
 /* Remove backdrop-filter specifically from the settings icon in the mobile drawer header when beta option is enabled */
 body.is-mobile.disable-drawer-dimming .clickable-icon.workspace-drawer-header-icon.mod-raised.mod-settings {
@@ -1865,6 +1870,17 @@ body.no-animation *::after {
   animation-duration: 0s;
 }
 
+/* Optional: respect OS-level reduced motion preference
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s;
+    animation-duration: 0s;
+  }
+}
+*/
+
 /* ===================== No animations ===================== */
 
 /* ===================== Startup Animation (Splash Screen) ===================== */
@@ -1872,7 +1888,7 @@ body.no-animation *::after {
 /* this is not my code in general it is inspired by */
 /* Benjamin Fernandez - github.com/benfernandezmedia */
 
-body:not(.disable-splash-screen):not(.no-animation):not(.enchanted-animations-present):not(.is-popout-window)::before {
+body.enable-splash-screen:not(.no-animation):not(.enchanted-animations-present):not(.is-popout-window)::before {
   content: "";
   position: fixed;
   inset: 0;
@@ -1882,7 +1898,7 @@ body:not(.disable-splash-screen):not(.no-animation):not(.enchanted-animations-pr
   animation: splashFade 2.5s ease forwards;
 }
 
-body:not(.disable-splash-screen):not(.no-animation):not(.enchanted-animations-present):not(.is-popout-window) .workspace {
+body.enable-splash-screen:not(.no-animation):not(.enchanted-animations-present):not(.is-popout-window) .workspace {
   animation: vaultReveal 1.2s ease 1.2s backwards;
 }
 
@@ -2253,3 +2269,16 @@ body.is-popout-window .view-header {
   border-bottom: 0;
 }
 
+.is-mobile .menu .suggestion-group .suggestion-item:not(.is-label),
+.is-phone .menu .bases-toolbar-menu-action:not(.is-label),
+.is-phone .menu-item:not(.is-label),
+.is-mobile .community-item,
+.is-mobile .community-modal-meta,
+.is-mobile .community-modal-readme {
+  background-color: var(--tr);
+}
+
+/* it is incredible that you can change only one var instead of changing every thing at once */
+body.is-mobile.is-phone {
+  --raised-background: var(--tr);
+}
