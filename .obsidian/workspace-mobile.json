@@ -15,7 +15,10 @@
               "state": {
                 "file": "upskill/Hashing methods.md",
                 "mode": "source",
-                "source": false
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
               },
               "icon": "lucide-file",
               "title": "Hashing methods"
@@ -189,6 +192,7 @@
   "active": "140149819ba54c43",
   "lastOpenFiles": [
     "Lingo/Inglis/Vocabulary.md",
+    "upskill/Hashing methods.md",
     "Macha/AStars/AStars.base",
     "Macha/motionArts/Celluloid.base",
     "Macha/AStars/Items/Layla London.md",
