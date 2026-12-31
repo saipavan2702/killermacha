@@ -3,7 +3,8 @@ Map: [[Upskill/ProgramLang/Java/Spring Boot|Spring Boot]], [[Upskill/ProgramLang
 
 # DispatcherServlet
 
-**DispatcherServlet is Spring MVC's receptionist: it routes an incoming request to the right controller and coordinates the response.** This is called the **front controller** pattern.
+> [!summary]
+> **DispatcherServlet is Spring MVC's receptionist: it routes an incoming request to the right controller and coordinates the response.** This is called the **front controller** pattern.
 
 Think of a hospital: reception finds the right doctor; the doctor does the actual treatment. Similarly, DispatcherServlet coordinates; your controller handles the request, usually calling a service for business logic.
 

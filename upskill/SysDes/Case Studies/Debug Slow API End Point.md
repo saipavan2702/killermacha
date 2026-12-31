@@ -1,8 +1,8 @@
 Tags: #sysdes
 Map: [[Upskill/SysDes/HLD/Caching|Caching]], [[Upskill/SysDes/HLD/Database Scaling|Database Scaling]]
 
-**Core loop: Measure → Isolate → Fix.**
-Never skip straight to a fix — half the "fixes" people reach for (add a cache, add a server) just hide the real bug.
+> [!tip] Measure → Isolate → Fix
+> Find where the request spends its time before adding a cache or another server. Otherwise you may hide the bottleneck.
 
 ---
 

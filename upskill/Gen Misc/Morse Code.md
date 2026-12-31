@@ -3,7 +3,8 @@ Map: [[Upskill/DSA/Data Structures/Tree|Tree]]
 
 ## The Core Idea
 
-Every Morse code letter is just a path through a tree. Starting from the top, each step you take either adds a **dot** (go left) or a **dash** (go right). When you stop, you've spelled out the code.
+> [!summary]
+> Every Morse code letter is just a path through a tree. Starting from the top, each step you take either adds a **dot** (go left) or a **dash** (go right). When you stop, you've spelled out the code.
 
 ## The Two Rules
 

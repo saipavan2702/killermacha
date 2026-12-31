@@ -1,6 +1,9 @@
 Tags: #sysdes
 Map: [[Upskill/SysDes/HLD/Caching|Caching]], [[Upskill/SysDes/LLD/Rate Limiter|Rate Limiting]], [[Upskill/SysDes/HLD/Database Sharding|Database Sharding]]
 
+> [!summary]
+> Clients send requests to one address. The load balancer picks a healthy backend for each new connection or request.
+
 ## Load Balancers {#load-balancers}
 
 ### Why Load Balancers?

@@ -2,6 +2,10 @@ Tags: #upskill #sysdes
 Map: [[Upskill/SysDes/HLD/Replication and Recovery|Replication and Recovery]], [[Upskill/CS Topics/Databases/PostgreSQL|PostgreSQL]]
 
 # Zero-Downtime Column Migration
+
+> [!summary]
+> During a rolling deploy, two app versions share one database. Add the new column first, keep both versions working as you migrate data, and remove the old column only after nothing uses it.
+
 ## The problem
 
 Rolling deploys run old code (V1) and new code (V2) against the same database simultaneously.

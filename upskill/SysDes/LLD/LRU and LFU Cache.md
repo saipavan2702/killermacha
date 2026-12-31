@@ -1,6 +1,9 @@
 Tags: #sysdes #data-structures
 Map: [[Upskill/SysDes/HLD/Caching|Caching]], [[Upskill/DSA/Data Structures/Linked List|Linked List]], [[Upskill/SysDes/LLD/Rate Limiter|Rate Limiter]]
 
+> [!tip] Which key gets evicted?
+> Read A ten times, then B once. When a two-entry cache needs room for C, LRU evicts A because B was used last. LFU evicts B because it was used only once.
+
 ## LRU vs LFU
 
 A bounded cache needs a rule for choosing a victim when it is full. **LRU remembers when an item was used; LFU remembers how often it was used.** Neither policy decides whether a value is still fresh; expiration and invalidation are separate concerns.

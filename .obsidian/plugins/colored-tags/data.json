@@ -42,6 +42,7 @@
     "graph": 78,
     "http": 79,
     "interview": 120,
+    "interviews": 128,
     "java": 80,
     "javascript": 81,
     "jot": 16,
@@ -91,7 +92,8 @@
     "upskill": 116,
     "web-security": 117,
     "webdev": 118,
-    "workspace": 119
+    "workspace": 119,
+    "interviews/uber": 1
   },
   "tagColors": {},
   "_version": 4

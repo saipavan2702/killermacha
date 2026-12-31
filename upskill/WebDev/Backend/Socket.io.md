@@ -1,6 +1,9 @@
 Tags: #webdev
 Map: [[Upskill/WebDev/Backend/Express.js|Express.js]]
 
+> [!summary]
+> Think of a chat room. A client emits a message, the server forwards it to the room, and each connected listener updates its view.
+
 Socket.io is a javascript library which works by establishing a web socket connection. WebSocket is a communication protocol that provides full-duplex communication between users.
 
 Socket.io is built around an event-driven architecture. Both the server and the clients can emit and listen for events, allowing for a flexible and modular approach to handling different types of messages.

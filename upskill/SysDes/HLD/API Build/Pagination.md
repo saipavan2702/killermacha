@@ -66,6 +66,5 @@ const p2 = await getItems(10, p1.nextCursor);
 
 ## Rule of Thumb
 
-Offset says: "skip N rows." The database still has to walk past them.
-
-Cursor says: "start after this item." The database can jump through an index.
+> [!tip] Skip or resume?
+> **Offset** skips the first N rows. **Cursor** resumes after the last item you saw. With a matching index, the database can jump straight to that position.

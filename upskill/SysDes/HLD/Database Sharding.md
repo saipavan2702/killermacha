@@ -1,6 +1,9 @@
 Tags: #sysdes
 Map: [[Upskill/SysDes/HLD/Database Scaling|Database Scaling]], [[Upskill/SysDes/HLD/Caching|Caching]], [[Upskill/SysDes/HLD/Load Balancing|Load Balancing]], [[Upskill/SysDes/HLD/Consistent Hashing|Consistent Hashing]]
 
+> [!summary]
+> A shard key tells you where to find a row. Pick one that spreads the workload while keeping common queries on as few shards as possible.
+
 ### 5. Database Sharding
 
 **Break table into chunks across DIFFERENT servers**

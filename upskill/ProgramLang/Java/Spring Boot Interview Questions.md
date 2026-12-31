@@ -1,6 +1,9 @@
 Tags: #java #springboot #interview
 Map: [[Upskill/ProgramLang/Java/Spring Boot|Spring Boot]], [[Upskill/ProgramLang/Java/Java Fundamentals|Java Fundamentals]]
 
+> [!tip] Practice before reading
+> Pick a question and answer it aloud. Give one example from a project, then compare your explanation with the answer below.
+
 ## Core Spring Boot
 
 ### 1. What is Spring Boot?

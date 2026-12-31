@@ -1,6 +1,9 @@
 Tags: #webdev #typescript
 Map: [[Upskill/WebDev/Frontend/React Basics|React Basics]]
 
+> [!summary]
+> When one type depends on another, derive it from the original. That way, changing a property in the source type also updates the types built from it.
+
 ```ts
 /**
 *@callback funcName

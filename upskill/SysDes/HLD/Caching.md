@@ -3,6 +3,9 @@ Map: [[Upskill/SysDes/HLD/Load Balancing|Load Balancing]], [[Upskill/SysDes/HLD/
 
 # Caching & Redis — Complete Notes
 
+> [!summary]
+> Before caching a result, decide how stale it can be. That answer guides when to expire, refresh, or invalidate it.
+
 ## 1. What is Caching?
 
 A **cache** is a fast, temporary storage layer that stores frequently accessed data so future requests are served much faster. It sits between a client/application and a slower data source (database, disk, remote service).

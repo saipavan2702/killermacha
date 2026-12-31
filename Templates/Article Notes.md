@@ -5,7 +5,8 @@ Read: {{date}}
 
 ## Main Idea
 
-<!-- Summarize the article in your own words. -->
+> [!summary]
+> <!-- Summarize the article in your own words. -->
 
 ## Useful Details
 

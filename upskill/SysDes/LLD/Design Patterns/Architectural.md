@@ -1,6 +1,9 @@
 Tags: #sysdes #design-patterns
 Map: [[Upskill/SysDes/LLD/Design Patterns/Behavioral|Behavioral]]
 
+> [!summary]
+> Trace a user action from the interface to the data and back. The patterns differ in where they put the decisions along that path.
+
 ### 1. MVC (Model-View-Controller)
 **Purpose**: Separate data, UI, and logic.
 - **Model**: User data

@@ -295,7 +295,8 @@ pre .line.remove {
 
 ## Key takeaway
 
-This is not just Markdown. It is Markdown/MDX plus a custom rendering pipeline.
+> [!tip] Where the styling comes from
+> The code fence carries the options. The renderer reads them and turns them into highlighted HTML.
 
 Think of it like this:
 

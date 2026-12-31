@@ -1,6 +1,9 @@
 Tags: #sysdes
 Map: [[Upskill/SysDes/HLD/Distributed Systems Papers/Apache Kafka Architecture|Apache Kafka Architecture]], [[Upskill/SysDes/HLD/Event-Driven Architecture|Event-Driven Architecture]], [[Upskill/SysDes/HLD/Publish-Subscribe|Publish-Subscribe]], [[Upskill/SysDes/LLD/Rate Limiter|Rate Limiting]]
 
+> [!summary]
+> A video upload can finish before the video is ready to watch. The API queues a processing job, and a worker picks it up later.
+
 ## Message Brokers & Kafka {#message-brokers}
 
 ### Synchronous vs Asynchronous Programming

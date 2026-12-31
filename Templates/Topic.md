@@ -3,7 +3,8 @@ Map: <!-- Add one or two links to existing related notes. -->
 
 ## Core Idea
 
-<!-- Explain {{title}} in your own words. -->
+> [!summary]
+> <!-- Explain {{title}} in your own words. -->
 
 ## Example
 

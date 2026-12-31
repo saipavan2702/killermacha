@@ -1,6 +1,9 @@
 Tags: #webdev
 Map: [[Upskill/WebDev/Devops/Docker|Docker]], [[Upskill/SysDes/HLD/Scaling Fundamentals|Scaling Fundamentals]]
 
+> [!summary]
+> Describe the infrastructure you want. Terraform uses its state to match that description to real resources and shows the proposed changes in a plan.
+
 ## 1. The Problem: "ClickOps"
 Most infrastructure starts small — one VPS, set up by hand. As the app grows, so does the infra:
 

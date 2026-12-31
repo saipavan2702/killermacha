@@ -3,6 +3,9 @@ Map: [[Upskill/CS Topics/Databases/PostgreSQL|PostgreSQL]], [[Upskill/CS Topics/
 
 # Postgres: The Universal Tech Stack Alternative
 
+> [!summary]
+> Start with the workload. If an extension can handle it inside Postgres, weigh the cost of running another service against the extra load on the database.
+
 ## 1. Introduction: The Strategic Logic of Database Consolidation
 
 Modern infrastructure has reached a point of staggering complexity where "Total Cost of Ownership" (TCO) is no longer just a financial metric — it's a cognitive one. Launching even a modest service often means stitching together 20 different specialized tools, creating a sprawling infrastructure footprint that drains engineering velocity through constant context switching and state-synchronization headaches.

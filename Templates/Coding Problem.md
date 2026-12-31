@@ -7,7 +7,8 @@ Map: [[Upskill/DSA/Practice Problems|Practice Problems]]
 
 ## Approach
 
-<!-- Explain the invariant or state before writing code. -->
+> [!tip] Intuition
+> <!-- Explain the invariant or state before writing code. -->
 
 ## Solution
 

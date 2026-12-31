@@ -1,6 +1,9 @@
 Tags: #dsa
 Map: [[Upskill/DSA/Data Structures/Tree|Tree]], [[Upskill/CS Topics/Databases/PostgreSQL|PostgreSQL]]
 
+> [!summary]
+> A node holds many keys, so each step rules out many branches. In a B+ tree, linked leaves also let you scan a range without starting over at the root.
+
 > Pure data-structure notes: what these trees are, why they exist, how their operations work, and code examples. For the database-specific view, see [[PostgreSQL|PostgreSQL]].
 ---
 

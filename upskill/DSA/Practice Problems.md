@@ -29,6 +29,28 @@ Map: [[Upskill/DSA/Algorithms/String Matching|String Matching]], [[Upskill/Mock 
 - [Sorted Permutation Rank](https://www.interviewbit.com/problems/sorted-permutation-rank/)
 - [Pseudo-Palindromic Paths](https://leetcode.com/problems/pseudo-palindromic-paths-in-a-binary-tree/)
 
+### SPOJ
+
+#### Dynamic programming
+
+- [NUMTSN — 369 Numbers](https://www.spoj.com/problems/NUMTSN/) — Digit DP
+- [PR003004 — Digit Sum](https://www.spoj.com/problems/PR003004/) — Digit DP
+- [BRKSTRNG — Breaking String](https://www.spoj.com/problems/BRKSTRNG/) — Interval DP
+
+#### Graphs and trees
+
+- [SHPATH — The Shortest Path](https://www.spoj.com/problems/SHPATH/) — Dijkstra
+- [MST — Minimum Spanning Tree](https://www.spoj.com/problems/MST/) — Practice for Prim’s algorithm in place of the unverified PRIM link
+- [SUBMERGE — Submerging Islands](https://www.spoj.com/problems/SUBMERGE/) — Articulation points
+- [LCA — Lowest Common Ancestor](https://www.spoj.com/problems/LCA/) — Binary lifting
+- [QTREE — Query on a tree](https://www.spoj.com/problems/QTREE/) — Heavy-light decomposition
+- [QTREE2 — Query on a tree II](https://www.spoj.com/problems/QTREE2/) — Tree distances and ancestors
+- [FASTFLOW — Fast Maximum Flow](https://www.spoj.com/problems/FASTFLOW/) — Network flow
+
+### Baltic Olympiad in Informatics
+
+- [Bosses — BOI 2016](https://oj.uz/problem/view/BOI16_bosses)
+
 ## Further references
 
 ### Roadmaps and Problem Sets
@@ -36,7 +58,8 @@ Map: [[Upskill/DSA/Algorithms/String Matching|String Matching]], [[Upskill/Mock 
 - [Striver A2Z DSA Sheet](https://takeuforward.org/dsa/strivers-a2z-sheet-learn-dsa-a-to-z)
 - [Leetcode Patterns](https://seanprashad.com/leetcode-patterns/)
 - [USACO Guide](https://usaco.guide/)
-- [CSES Problem Set](https://cses.fi/problemset/)
+- [AtCoder Educational DP Contest](https://atcoder.jp/contests/dp/tasks) — 26 problems, starting with Frog 1
+- [CSES Problem Set](https://cses.fi/problemset/list/)
 - [CP Algorithms](https://cp-algorithms.com/index.html)
 - [Lets Code Roadmap](https://www.lets-code.co.in/articles/roadmap/)
 - [Coding Platform](https://coding-platform-uyo1.vercel.app/home)

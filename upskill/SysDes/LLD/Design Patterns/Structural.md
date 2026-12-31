@@ -1,6 +1,9 @@
 Tags: #sysdes #design-patterns
 Map: [[Upskill/SysDes/LLD/Clean Code Patterns|Clean Code Patterns]], [[Upskill/SysDes/LLD/Design Patterns/Creational|Creational]], [[Upskill/SysDes/LLD/Design Patterns/Behavioral|Behavioral]]
 
+> [!summary]
+> Start with the interface the caller needs. Then decide how to wrap or combine existing objects to provide it.
+
 ### 1. Adapter
 **Purpose**: Make incompatible interfaces work together.
 **Use when**: A third-party library gives data in a format your app does not expect. The adapter translates between the two without changing either side.

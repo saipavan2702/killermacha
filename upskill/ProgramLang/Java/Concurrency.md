@@ -1,6 +1,9 @@
 Tags: #java #concurrency
 Map: [[Upskill/ProgramLang/Java/Spring Boot|Spring Boot]]
 
+> [!summary]
+> When two threads share mutable state, ask what happens if one pauses halfway through an update and the other reads the value.
+
 In Java we can achieve concurrency by using threads and there are different ways to have concurrency.
 
 For example.

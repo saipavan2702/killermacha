@@ -1,6 +1,9 @@
 Tags: #webdev
 Map: [[Upskill/WebDev/Frontend/Frontend Architecture|Frontend Architecture]], [[Upskill/WebDev/Frontend/Next.js|Next.js]], [[Upskill/WebDev/Frontend/Request Waterfalls|Request Waterfalls]]
 
+> [!summary]
+> When several components need the same data, keep it in a shared store. Components read it with selectors and request changes by dispatching actions.
+
 This javascript library allows us to manage states across the files without the problem of prop-drilling.
 
 ```jsx

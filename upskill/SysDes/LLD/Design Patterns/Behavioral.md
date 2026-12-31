@@ -1,6 +1,9 @@
 Tags: #sysdes #design-patterns
 Map: [[Upskill/SysDes/LLD/Design Patterns/Structural|Structural]], [[Upskill/SysDes/LLD/Design Patterns/Architectural|Architectural]]
 
+> [!summary]
+> Follow one request through the objects that handle it. Which object decides what happens next, and how could that decision change?
+
 ### 1. Chain of Responsibility
 **Purpose**: Pass request through chain of handlers.
 **Example**: Customer support (Level 1 → Level 2 → Manager)

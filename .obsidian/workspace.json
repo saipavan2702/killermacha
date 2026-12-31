@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Upskill/SysDes/LLD/SOLID Principles.md",
+                "file": "Upskill/Gen Misc/Morse Code.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -21,10 +21,75 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "SOLID Principles"
+              "title": "Morse Code"
+            }
+          },
+          {
+            "id": "9a35a3ecdbd62d73",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Upskill/DSA/Data Structures/Graph.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
+              "icon": "lucide-file",
+              "title": "Graph"
+            }
+          },
+          {
+            "id": "e9e7e714a920e772",
+            "type": "leaf",
+            "state": {
+              "type": "bases",
+              "state": {
+                "file": "Macha/motionArts/Celluloid.base",
+                "viewName": "Movies"
+              },
+              "icon": "lucide-layout-grid",
+              "title": "Celluloid"
+            }
+          },
+          {
+            "id": "9a6632aacbca8a7d",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Upskill/Interview Quick Notes.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
+              "icon": "lucide-file",
+              "title": "Interview Quick Notes"
+            }
+          },
+          {
+            "id": "6be8b19d4dec118f",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Upskill/SysDes/HLD/Distributed Systems Papers/Consistent Hashing Paper.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
+              "icon": "lucide-file",
+              "title": "Consistent Hashing Paper"
             }
           }
-        ]
+        ],
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -201,6 +266,19 @@
               "icon": "calendar-with-checkmark",
               "title": "Calendar"
             }
+          },
+          {
+            "id": "2437dde36d41fb6b",
+            "type": "leaf",
+            "state": {
+              "type": "callout-studio-occurrences",
+              "state": {
+                "ids": [],
+                "allTypes": true
+              },
+              "icon": "lucide-ghost",
+              "title": "callout-studio-occurrences"
+            }
           }
         ],
         "currentTab": 4
@@ -224,13 +302,27 @@
       "notebook-navigator:Notebook Navigator": false,
       "templater-obsidian:Templater": false,
       "mediafetch:Add media to library": false,
-      "javfetch:Open JAVFetch": false
+      "javfetch:Open JAVFetch": false,
+      "callout-studio:Quick insert block callout": false
     }
   },
-  "active": "de78a6e518eff999",
+  "active": "e9e7e714a920e772",
   "lastOpenFiles": [
-    "Macha/motionArts/Items/Sex, Party and Lies - Movie.md",
+    "Upskill/DSA/Data Structures/Graph.md",
+    "Upskill/SysDes/HLD/Distributed Systems Papers/Consistent Hashing Paper.md",
+    "Upskill/Interview Quick Notes.md",
+    "Upskill/Gen Misc/Morse Code.md",
+    "Orcl/Weekly Report.md",
+    "Upskill/Interview Experiences/Uber SDE-2 Backend - Interview Experience.md",
+    "Upskill/Interview Experiences",
+    "Upskill/Gen Misc/Math/Probability.md",
+    "Upskill/Gen Misc/Math/Conditional Probability.md",
+    "Upskill/Gen Misc/Math/Random Variables.md",
+    "Upskill/Gen Misc/Math/Probability Foundations.md",
+    "Upskill/Gen Misc/Math/Euler's Number.md",
+    "Upskill/Gen Misc/Math/Continued Fractions.md",
     "Upskill/SysDes/LLD/SOLID Principles.md",
+    "Macha/motionArts/Items/Sex, Party and Lies - Movie.md",
     "Lingo/Telugu/Vocabulary.md",
     "Macha/JAV/Catalog.base",
     "Macha/AStars/AStars.base",
@@ -245,19 +337,7 @@
     "Macha/motionArts/Items/MaXXXine - Movie.md",
     "Macha/motionArts/Items/Vivah.md",
     "Macha/motionArts/Items/ACCA - 13-Territory Inspection Dept. - Anime.md",
-    "Macha/motionArts/Items/Spies in Disguise - Anime Movie.md",
-    "Macha/motionArts/Items/Remain (2027).md",
-    "Orcl/Weekly Report.md",
-    "weeklyreport.md",
-    "QoL/Refs/Dev Resources.md",
-    "Macha/AStars/Items/Alecia Fox.md",
-    "Macha/motionArts/Items/Sword of the Stranger - Anime Movie.md",
     "Macha/motionArts/Celluloid.base",
-    "Lingo/Inglis/Vocabulary.md",
-    "Macha/motionArts/Items/Legally Blonde - Movie.md",
-    "Macha/motionArts/Items/Five Feet Apart - Movie.md",
-    "Macha/motionArts/Items/American History X - Movie.md",
-    "Macha/motionArts/Items/A Clockwork Orange - Movie.md",
     "new-book-template-clipper.json",
     "Macha/Actresses/Actresses.base",
     "Macha/AStars/Templates",
@@ -265,7 +345,6 @@
     "Macha/AStars",
     "attachments/catalog-cover-placeholder.svg",
     "Macha/motionArts/Templates",
-    "Macha/motionArts/Items",
     "attachments/Exported image 20250529160101-1.png",
     "attachments/Exported image 20250529160058-0.png",
     "attachments/Pasted image 20260601002039.png",

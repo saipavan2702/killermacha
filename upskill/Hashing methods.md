@@ -1,6 +1,8 @@
 Tags: #sysdes #dsa
 Map: [[Upskill/SysDes/HLD/Consistent Hashing|Consistent Hashing]], [[Upskill/SysDes/HLD/Load Balancing|Load Balancing]]
 
+> [!summary]
+> If a key must reach the same shard on every request, choose a mapping by key. If any healthy server can handle the request, you can distribute work by load.
 
 ```java
 import java.util.*;

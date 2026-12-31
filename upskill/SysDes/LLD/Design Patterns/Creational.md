@@ -1,6 +1,9 @@
 Tags: #sysdes #design-patterns
 Map: [[Upskill/SysDes/LLD/Design Patterns/Structural|Structural]]
 
+> [!summary]
+> Look for the part of object creation that varies. It might be which class to instantiate, how to assemble it, or whether to reuse an instance.
+
 ### 1. Singleton
 **Purpose**: Ensure only one instance of a class exists.
 **Use when**: You need exactly one shared resource, like a logger or DB connection. Multiple instances would conflict or waste resources.
